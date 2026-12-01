@@ -26,6 +26,20 @@ hl.monitor({
 	scale    = "1",
 })
 
+hl.monitor({
+	output   = "desc:LG Display 0x06FA",
+	mode     = "preferred",
+	position = "auto",
+	scale    = "1",
+})
+
+hl.monitor({
+	output   = "desc:Samsung Electric Company LS32D80xU HK2XB00174",
+	mode     = "2560x1440",
+	position = "0x0",
+	scale    = "1",
+})
+
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -359,6 +373,14 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 -- See https://wiki.hypr.land/Configuring/Basics/Window-Rules/
 -- and https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
 
+hl.workspace_rule({ workspace = "1", monitor = "desc:LG Display 0x06FA", default = true })
+for i = 2, 10 do
+	local key = i % 10 -- 10 maps to key 0
+	-- hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+	hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+	hl.workspace_rule({ workspace = i, monitor = "desc:Samsung Electric Company LS32D80xU HK2XB00174", default = true })
+end
+
 -- Example window rules that are useful
 
 local suppressMaximizeRule = hl.window_rule({
@@ -400,4 +422,14 @@ hl.window_rule({
 
 	move  = "20 monitor_h-120",
 	float = true,
+})
+
+hl.window_rule({
+	name   = "blender-file-browser-size",
+	match  = {
+		initial_class = "blender",
+		initial_title = "File Browser",
+	},
+	size   = "800 600",
+	center = true,
 })

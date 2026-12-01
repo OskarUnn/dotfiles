@@ -50,8 +50,10 @@ zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
 # Aliases
 alias -- c=clear
 alias -- vim=nvim
-alias -- l='ls -la'
-alias -- ll='ls -la'
+# alias -- l='ls -la'
+# alias -- ll='ls -la'
+alias -- l='eza --oneline --group-directories-first --git-ignore --icons=auto --sort=changed --reverse'
+alias -- ll='eza --oneline --group-directories-first --icons=auto --sort=changed --reverse --long --all --no-permissions --no-user --no-filesize'
 alias -- lg='l | grep'
 
 alias -- mirror='hyprctl keyword monitor ,preferred,auto,auto,mirror,eDP-1'
@@ -86,3 +88,8 @@ export EDITOR=nvim
 export RIPGREP_CONFIG_PATH=~/.ripgreprc
 export PAGER=less
 source /etc/profile.d/nix-daemon.sh
+source /usr/share/nvm/init-nvm.sh
+
+export GOPATH=$HOME/go
+export PATH=$PATH:$GOPATH/bin
+
